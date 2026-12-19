@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets & large media (keep small sample images only)
+data/
+datasets/
+*.zip
+*.mp4
+*.avi
+*.mov
+*.h5
+*.pt
+*.pth
+*.keras
+!**/demo.gif
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

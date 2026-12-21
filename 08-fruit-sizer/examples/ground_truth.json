@@ -1,0 +1,92 @@
+{
+ "img_04.jpg": {
+  "camera_tilt_deg": 44.0,
+  "camera_distance_mm": 497.4,
+  "fruits": [
+   {
+    "type": "orange",
+    "length_mm": 81.82,
+    "width_mm": 81.82,
+    "center_mm": [
+     0.23,
+     -4.59
+    ]
+   },
+   {
+    "type": "lemon",
+    "length_mm": 84.55,
+    "width_mm": 62.06,
+    "center_mm": [
+     -21.2,
+     89.77
+    ]
+   },
+   {
+    "type": "apple",
+    "length_mm": 73.26,
+    "width_mm": 73.26,
+    "center_mm": [
+     -41.02,
+     -85.73
+    ]
+   }
+  ]
+ },
+ "img_07.jpg": {
+  "camera_tilt_deg": 24.2,
+  "camera_distance_mm": 497.2,
+  "fruits": [
+   {
+    "type": "apple",
+    "length_mm": 74.77,
+    "width_mm": 74.77,
+    "center_mm": [
+     -46.72,
+     79.93
+    ]
+   },
+   {
+    "type": "lemon",
+    "length_mm": 85.05,
+    "width_mm": 55.63,
+    "center_mm": [
+     46.77,
+     -57.88
+    ]
+   },
+   {
+    "type": "tomato",
+    "length_mm": 71.71,
+    "width_mm": 71.71,
+    "center_mm": [
+     47.1,
+     55.88
+    ]
+   }
+  ]
+ },
+ "img_30.jpg": {
+  "camera_tilt_deg": 26.9,
+  "camera_distance_mm": 458.3,
+  "fruits": [
+   {
+    "type": "apple",
+    "length_mm": 76.64,
+    "width_mm": 76.64,
+    "center_mm": [
+     -21.33,
+     -66.57
+    ]
+   },
+   {
+    "type": "lemon",
+    "length_mm": 76.81,
+    "width_mm": 59.27,
+    "center_mm": [
+     -54.75,
+     24.03
+    ]
+   }
+  ]
+ }
+}

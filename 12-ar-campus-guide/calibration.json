@@ -1,0 +1,7 @@
+{
+  "source": "CSE381 Lab 8: my phone's main camera, 11 chessboard views, RMS 0.775 px (crop offsets + two half-boards model)",
+  "image_size": [1200, 1600],
+  "K": [[1180.7496, 0.0, 563.6742], [0.0, 1180.7496, 798.682], [0.0, 0.0, 1.0]],
+  "dist": [0.1755, -0.425, 0.0, 0.0, 0.0],
+  "note": "Valid for UNCROPPED 3:4 photos from the same phone, resized to 1200x1600 (portrait)."
+}

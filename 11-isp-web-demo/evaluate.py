@@ -114,7 +114,7 @@ def figures(rng):
     for f, (y, x) in (("samples/building.jpg", (140, 330)), ("samples/baboon.jpg", (300, 230))):
         raw, meta, truth = isp.unprocess(cv2.imread(f), rng, noise=1.0)
         tiles = [label(cv2.resize(truth["srgb"][y:y + 64, x:x + 64], (256, 256), interpolation=cv2.INTER_NEAREST), "ground truth")]
-        for d in ("nearest", "bilinear (Lab 9)", "Malvar-He-Cutler", "OpenCV edge-aware"):
+        for d in ("nearest", "bilinear", "Malvar-He-Cutler", "OpenCV edge-aware"):
             st, _ = isp.process(raw, meta, demosaic=d)
             out = st["5 final (sRGB)"]
             p = isp.psnr(out, truth["srgb"])

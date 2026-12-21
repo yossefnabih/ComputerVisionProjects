@@ -85,14 +85,14 @@ def main():
     flat_signed = np.nanmean([r["fL"] for r in colour] + [r["fW"] for r in colour])
     lines = ["# Fruit sizer evaluation", "",
              f"{len(set(r['img'] for r in rows))} ray-traced photos, {n_f} fruit, camera tilt 10-45 deg, distance 380-520 mm,",
-             "my phone's real K + lens distortion (Lab 8). Errors over length AND width of every detected fruit.", "",
+             "the phone's calibrated K + lens distortion. Errors over length AND width of every detected fruit.", "",
              f"- Fruit measured: **{n_found}/{n_f}** · flagged (partly hidden, or the fit does not explain the outline): "
              f"**{n_flag}** · missed: **{n_f - n_found - n_flag}**", "",
              "Headline errors are for coloured produce (apple, lemon, lime, orange, tomato); eggs are reported",
              "separately because pale-on-white segmentation is the known weak spot.", "",
              "| Method (coloured produce) | Mean abs error | 95th pct | Mean relative error |", "|---|---|---|---|",
              f"| **Spheroid tangency fit (this project)** | **{full['mae']:.2f} mm** | {full['p95']:.2f} mm | **{full['rel']:.2f} %** |",
-             f"| Lab 8 flat method (outline back-projected onto the table) | {flat['mae']:.1f} mm | {flat['p95']:.1f} mm | "
+             f"| Flat footprint method (outline back-projected onto the table) | {flat['mae']:.1f} mm | {flat['p95']:.1f} mm | "
              f"{flat['rel']:.1f} % (always too large: mean {flat_signed:+.1f} mm) |"]
     if egg_s:
         lines += ["", f"Eggs (pale on white paper): {sum(r['found'] for r in eggs)}/{len(eggs)} measured, "
@@ -114,7 +114,7 @@ def main():
             lines.append(f"| {lo}-{hi} deg | {summary(rs)['mae']:.2f} mm (n={len(rs)}) |")
     # calibration ablations
     lines += ["", "## How sensitive is it to the calibration? (same photos, coloured produce)", "", "| Calibration used | Mean abs error | Mean relative error |",
-              "|---|---|---|", f"| Lab 8 K + distortion | {full['mae']:.2f} mm | {full['rel']:.2f} % |"]
+              "|---|---|---|", f"| Calibrated K + distortion | {full['mae']:.2f} mm | {full['rel']:.2f} % |"]
     K5 = K.copy()
     K5[0, 0] *= 1.05
     K5[1, 1] *= 1.05

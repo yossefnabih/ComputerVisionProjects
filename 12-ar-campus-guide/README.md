@@ -1,8 +1,8 @@
 # AR Campus Guide
 
 Point a phone at a printed campus sign and a **3-D information panel and direction arrow** appear,
-anchored to the wall, and stay put as you walk around. It uses my phone's own lens calibration
-(Lab 8), a 2×2 ArUco board, `solvePnP`, a One-Euro filter against jitter, and 3-D content projected
+anchored to the wall, and stay put as you walk around. It uses the phone's own lens calibration,
+a 2×2 ArUco board, `solvePnP`, a One-Euro filter against jitter, and 3-D content projected
 back into each frame. A hand can cover most of the sign without losing the overlay.
 
 ![demo](results/demo.gif)
@@ -26,7 +26,7 @@ Full table: [results/evaluation.md](results/evaluation.md). The smoothing settin
 video 1 and checked on video 2.
 
 ## How it works
-1. **Calibration:** K and the lens distortion come from my Lab 8 phone calibration (RMS 0.775 px),
+1. **Calibration:** K and the lens distortion come from a chessboard calibration of the phone camera (RMS 0.775 px),
    scaled to the 720×960 video.
 2. **Markers:** `cv2.aruco.ArucoDetector` (DICT_4X4_50, sub-pixel corner refinement) finds whichever of
    the 4 markers are visible.
@@ -80,7 +80,7 @@ The included `calibration.json` is my phone's, so it matches my phone's photos a
 
 Every frame's exact camera pose is saved, which is what makes the errors above measurable.
 
-## What I learned
+## Lessons learned
 A pose that is accurate on average can still look terrible: the raw board pose was within half a
 pixel most of the time, yet it shook by 3 px from frame to frame, and one half-covered, blurred marker
 was enough to tilt the panel by 12°. The fixes were in time, not in the geometry: trusting a lone
@@ -88,4 +88,4 @@ marker only if it agrees with the recent past, and an adaptive low-pass filter t
 the phone is still but follows quickly when it moves.
 
 ## Built with
-Python · OpenCV (ArUco, solvePnP) · NumPy — CSE381 Computer Vision, MSA University
+Python · OpenCV (ArUco, solvePnP) · NumPy

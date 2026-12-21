@@ -54,7 +54,7 @@ def main():
     raw2, meta2, truth2 = isp.unprocess(cv2.imread("samples/building.jpg"), rng, noise=0.0)
     yy, xx, cc = 140, 330, 64
     gt = cv2.resize(truth2["srgb"][yy:yy + cc, xx:xx + cc], (360, 360), interpolation=cv2.INTER_NEAREST)
-    for d in ("nearest", "bilinear (Lab 9)", "Malvar-He-Cutler", "OpenCV VNG (8-bit)"):
+    for d in ("nearest", "bilinear", "Malvar-He-Cutler", "OpenCV VNG (8-bit)"):
         s2, _ = isp.process(raw2, meta2, demosaic=d)
         out = s2["5 final (sRGB)"]
         z = cv2.resize(out[yy:yy + cc, xx:xx + cc], (360, 360), interpolation=cv2.INTER_NEAREST)

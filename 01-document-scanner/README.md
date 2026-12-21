@@ -34,7 +34,7 @@ blurred in the committed copy (`examples/real_id.jpg`), and the scanner still fi
 2. **Two corner strategies.**
    - *Contours:* convex hull, then `approxPolyDP` down to 4 points. The quad must also pass checks:
      convex, large enough, no extreme angles.
-   - *Hough lines (stretch goal):* `HoughLines`, split into 2 direction families with k-means on 2θ.
+   - *Hough lines:* `HoughLines`, split into 2 direction families with k-means on 2θ.
      The strongest line on each side is refit to its edge pixels with `fitLine`, and the 4
      intersections are the corners. This still works when part of the outline is broken.
 3. **Picking the right quad.** Every candidate gets a score: the Lab colour difference between just
@@ -71,11 +71,11 @@ It uses a fixed seed, so `evaluate.py` regenerates the same 30 photos. Real phot
 (a green or brown header on wood). That side of the card has no visible edge, so the detector
 returns the card without its header. Use `--manual`, or put the card on a contrasting surface.
 
-## What I learned
+## Lessons learned
 The hardest part was not the homography but choosing *which* four-sided shape is the page: the biggest
 shape was often wood grain, and the strongest one was often an ID card's header band. Scoring every
 candidate by its contrast against the desk on all four sides fixed both. Building my own test set with known
 corners turned "it looks right" into a number (97 %), and that made every improvement easy to measure.
 
 ## Built with
-Python · OpenCV · NumPy · Tesseract — CSE381 Computer Vision, MSA University
+Python · OpenCV · NumPy · Tesseract

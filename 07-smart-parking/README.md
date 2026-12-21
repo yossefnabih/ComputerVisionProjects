@@ -76,7 +76,7 @@ Clips 1–3 were used during development; clip 4 was rendered after the settings
 lot adds challenges the simulator doesn't have, such as perspective, occlusion by neighbouring cars
 and rain, so real footage is the next validation step.
 
-## What I learned
+## Lessons learned
 Background subtraction answers "what changed?", not "what is there?". That's why it lost track of
 every car that stayed long enough: 42 % accuracy. Choosing a feature that is invariant to lighting
 by construction (gradients of the log image) did more than all the temporal tricks combined. The
@@ -84,4 +84,4 @@ held-out clip and the one-to-one change matching kept me honest: an earlier, loo
 flicker as "missed" changes.
 
 ## Built with
-Python · OpenCV (MOG2, Canny/Sobel, contours) · NumPy · Matplotlib — CSE381 Computer Vision, MSA University
+Python · OpenCV (MOG2, Canny/Sobel, contours) · NumPy · Matplotlib

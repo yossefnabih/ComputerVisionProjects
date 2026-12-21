@@ -1,15 +1,15 @@
 # Fruit & Produce Sizer
 
 Measures fruit **in millimetres from one phone photo**: length, width, volume and an estimated
-weight. You put the fruit on a printed ArUco mat. It uses my own phone's calibration from Lab 8
-and, instead of measuring the fruit's footprint as Lab 8 did for a flat coin, it fits a **3-D spheroid
+weight. You put the fruit on a printed ArUco mat. It uses a calibrated phone camera and, instead of
+measuring the fruit's footprint (which only works for flat objects such as coins), it fits a **3-D spheroid
 to the silhouette rays**. That removes the error a flat measurement makes on round produce.
 
 ![demo](results/demo.gif)
 
 ## Result
 Coloured produce (apples, oranges, tomatoes, limes, lemons) measured with **0.30 mm mean error
-(0.46 %)**. Lab 8's flat method is off by **+12.5 mm (18.7 %)** on the same photos. 87 of 94 fruit
+(0.46 %)**. The flat footprint method is off by **+12.5 mm (18.7 %)** on the same photos. 87 of 94 fruit
 were measured, 5 were correctly flagged as "partly hidden / uncertain" instead of guessed, and 2 were
 missed. The test set is 40 ray-traced photos made through my phone's real lens model, with exact
 true sizes.
@@ -19,7 +19,7 @@ true sizes.
 | Method (coloured produce, 79 fruit) | Mean abs error | 95th pct | Mean relative error |
 |---|---|---|---|
 | **Spheroid tangency fit (this project)** | **0.30 mm** | **0.65 mm** | **0.46 %** |
-| Lab 8 flat method (outline projected onto the table) | 12.5 mm | 28.6 mm | 18.7 %, always too large |
+| Flat footprint method (outline projected onto the table) | 12.5 mm | 28.6 mm | 18.7 %, always too large |
 
 | Fruit | Mean abs error (length / width) | | Camera tilt | Mean abs error |
 |---|---|---|---|---|
@@ -34,8 +34,8 @@ Full tables: [results/evaluation.md](results/evaluation.md).
 ## How it works
 1. **Pose from the mat:**
    - `cv2.aruco` finds any of the 4 markers on the printed A4 mat
-   - all visible marker corners go into `solvePnP` (IPPE, then LM refinement) with the Lab 8 K and
-     lens distortion
+   - all visible marker corners go into `solvePnP` (IPPE, then LM refinement) with the phone's calibrated K
+     and lens distortion
    - that gives the camera's position and angle relative to the table in mm
    - each marker works on its own, so fruit may cover part of the mat
 2. **Segmentation:**
@@ -51,7 +51,7 @@ Full tables: [results/evaluation.md](results/evaluation.md).
      tangent to the surface, measured as the ray's distance to the centre in the spheroid's unit-sphere
      space
    - a sphere is fitted too; the spheroid is kept only when the fruit is clearly elongated
-4. **Lab 8's flat method** (the baseline) intersects the same rays with the table. That's exact for a
+4. **The flat footprint method** (the baseline) intersects the same rays with the table. That's exact for a
    coin, but for a 3-D fruit the top of the fruit projects far behind it, so the footprint is always
    too big.
 5. **Knowing when not to answer:**
@@ -76,10 +76,10 @@ python evaluate.py                                  # reproduces results/evaluat
 2. Put the fruit on the mat, a few cm apart, and keep at least one marker visible.
 3. Take an **uncropped** photo with the calibrated phone and run `python measure.py --input photo.jpg`.
 
-With another camera, calibrate it (as in Lab 8) and pass `--calibration my_camera.json`.
+With another camera, calibrate it (any chessboard calibration) and pass `--calibration my_camera.json`.
 
 ## Test data
-`render.py` ray-traces fruit on the mat through the **real lens model** (Lab 8 K + distortion):
+`render.py` ray-traces fruit on the mat through the **real lens model** (calibrated K + distortion):
 - spheres for orange, apple, tomato and lime; elongated spheroids for lemon and egg
 - procedural skins (dimples, streaks, a glossy tomato with its calyx), diffuse + specular shading,
   cast and contact shadows
@@ -94,8 +94,8 @@ The exact size of every fruit is saved.
 - **Pale produce on white paper is the weak spot.** Eggs: 8 of 12 measured, 21 % error, because the lit
   side of an egg is as white as the paper, so the silhouette gets cut short. A dark mat fixes this.
 
-## What I learned
-Lab 8's coin measurement worked because a coin is flat. The same back-projection overestimates a
+## Lessons learned
+Footprint measurement works for a coin because a coin is flat. The same back-projection overestimates a
 round fruit by about 19 %, because the outline you see belongs to the top of the fruit, not to the
 table. Treating each outline pixel as a ray that *touches* the fruit, and fitting a 3-D shape to all
 those rays, turned a 12 mm error into 0.3 mm. The other lesson was to refuse to answer: a half-hidden
@@ -103,4 +103,4 @@ fruit fits a wrong shape perfectly well, so the tool checks how much of the outl
 before it reports a number.
 
 ## Built with
-Python · OpenCV (ArUco, solvePnP, GrabCut, watershed) · NumPy · SciPy — CSE381 Computer Vision, MSA University
+Python · OpenCV (ArUco, solvePnP, GrabCut, watershed) · NumPy · SciPy

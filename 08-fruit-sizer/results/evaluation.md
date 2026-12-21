@@ -1,7 +1,7 @@
 # Fruit sizer evaluation
 
 40 ray-traced photos, 94 fruit, camera tilt 10-45 deg, distance 380-520 mm,
-my phone's real K + lens distortion (Lab 8). Errors over length AND width of every detected fruit.
+the phone's calibrated K + lens distortion. Errors over length AND width of every detected fruit.
 
 - Fruit measured: **87/94** · flagged (partly hidden, or the fit does not explain the outline): **5** · missed: **2**
 
@@ -11,7 +11,7 @@ separately because pale-on-white segmentation is the known weak spot.
 | Method (coloured produce) | Mean abs error | 95th pct | Mean relative error |
 |---|---|---|---|
 | **Spheroid tangency fit (this project)** | **0.30 mm** | 0.65 mm | **0.46 %** |
-| Lab 8 flat method (outline back-projected onto the table) | 12.5 mm | 28.6 mm | 18.7 % (always too large: mean +12.5 mm) |
+| Flat footprint method (outline back-projected onto the table) | 12.5 mm | 28.6 mm | 18.7 % (always too large: mean +12.5 mm) |
 
 Eggs (pale on white paper): 8/12 measured, 3 flagged, mean abs error 11.1 mm (21.0 %): the lit side of the egg is as white as the paper, so the silhouette is cut short.
 
@@ -34,6 +34,6 @@ Eggs (pale on white paper): 8/12 measured, 3 flagged, mean abs error 11.1 mm (21
 
 | Calibration used | Mean abs error | Mean relative error |
 |---|---|---|
-| Lab 8 K + distortion | 0.30 mm | 0.46 % |
-| Lab 8 K, distortion ignored | 0.26 mm | 0.40 % |
+| Calibrated K + distortion | 0.30 mm | 0.46 % |
+| Calibrated K, distortion ignored | 0.26 mm | 0.40 % |
 | focal length 5 % too long (no calibration), distortion ignored | 0.28 mm | 0.43 % |

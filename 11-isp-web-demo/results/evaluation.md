@@ -9,14 +9,14 @@ outputs from the same sensor data (full colour at every pixel, no noise).
 | Method | Clean sensor: PSNR after demosaicing | Normal noise: PSNR after demosaicing | Normal noise: PSNR final sRGB | SSIM final |
 |---|---|---|---|---|
 | nearest | 32.23 dB | 30.94 dB | 22.83 dB | 0.5550 |
-| bilinear (Lab 9) | 36.12 dB | 34.34 dB | 26.22 dB | 0.6813 |
+| bilinear | 36.12 dB | 34.34 dB | 26.22 dB | 0.6813 |
 | Malvar-He-Cutler | 37.42 dB | 33.81 dB | 24.58 dB | 0.6736 |
 | OpenCV edge-aware | 36.82 dB | 34.07 dB | 25.48 dB | 0.6297 |
 | OpenCV VNG (8-bit) | 40.16 dB | 34.90 dB | 25.84 dB | 0.6961 |
 
 Per photo, clean sensor, PSNR after demosaicing (camera RGB):
 
-| Photo | nearest | bilinear (Lab 9) | Malvar-He-Cutler | OpenCV edge-aware | OpenCV VNG (8-bit) |
+| Photo | nearest | bilinear | Malvar-He-Cutler | OpenCV edge-aware | OpenCV VNG (8-bit) |
 |---|---|---|---|---|---|
 | baboon.jpg | 25.4 | 27.7 | 30.1 | 28.0 | 30.2 |
 | boat3.jpg | 37.3 | 40.2 | 42.6 | 41.0 | 43.9 |

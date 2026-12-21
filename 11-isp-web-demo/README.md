@@ -3,15 +3,15 @@
 What does a phone camera do between the sensor and the JPEG? This web app shows it. A photo is turned
 back into a realistic **14-bit Bayer raw** ("unprocessed"), and then *you* develop it: black level,
 demosaicing (5 algorithms), automatic white balance, colour correction, exposure, gamma and
-denoising. Every stage is shown **and scored against ground truth**. It extends my CSE381 Lab 9
-mini-ISP (black level + bilinear demosaic) into a full, measurable pipeline.
+denoising. Every stage is shown **and scored against ground truth**. It grew from a minimal ISP
+(black level + bilinear demosaic) into a full, measurable pipeline.
 
 ![demo](results/demo.gif)
 
 ![app](results/app_screenshot.png)
 
 ## Result
-- **Demosaicing:** on a clean sensor, Malvar-He-Cutler beats Lab 9's bilinear by **+1.3 dB** on
+- **Demosaicing:** on a clean sensor, Malvar-He-Cutler beats bilinear by **+1.3 dB** on
   average and up to +3 dB on textures. OpenCV's VNG is best overall (+4.0 dB).
 - **White balance:** the best automatic method, *shades of gray*, estimates the light colour within
   **4.5° on average** (worst case 11°), across 35 photo × illuminant combinations.
@@ -20,7 +20,7 @@ mini-ISP (black level + bilinear demosaic) into a full, measurable pipeline.
 | Demosaicing (7 photos) | Clean sensor | Normal noise | Final sRGB (normal noise) |
 |---|---|---|---|
 | nearest neighbour | 32.2 dB | 30.9 dB | 22.8 dB |
-| bilinear (Lab 9) | 36.1 dB | 34.3 dB | **26.2 dB** |
+| bilinear | 36.1 dB | 34.3 dB | **26.2 dB** |
 | **Malvar-He-Cutler (implemented here)** | 37.4 dB | 33.8 dB | 24.6 dB |
 | OpenCV edge-aware | 36.8 dB | 34.1 dB | 25.5 dB |
 | OpenCV VNG (8-bit) | **40.2 dB** | **34.9 dB** | 25.8 dB |
@@ -50,11 +50,10 @@ Full tables (per photo, colour matrix, denoising): [results/evaluation.md](resul
 
 ## How it works
 - **Unprocess** (Brooks et al., CVPR 2019): sRGB → linear → inverse colour matrix → divide by the
-  illuminant's white-balance gains → RGGB mosaic → shot + read noise → 14-bit with black level 64 (as
-  in Lab 9). The ground truth is what a perfect pipeline produces from the same sensor data.
+  illuminant's white-balance gains → RGGB mosaic → shot + read noise → 14-bit with black level 64. The ground truth is what a perfect pipeline produces from the same sensor data.
 - **Pipeline** (`isp.py`):
   1. black-level subtraction and normalisation
-  2. demosaicing: nearest, bilinear (Lab 9's normalised convolution), Malvar-He-Cutler (its four 5×5
+  2. demosaicing: nearest, bilinear (normalised convolution), Malvar-He-Cutler (its four 5×5
      filters implemented from the paper), or OpenCV EA/VNG
   3. white balance: as-shot, gray world, white patch, or shades of gray
   4. 3×3 colour correction matrix
@@ -82,12 +81,12 @@ python evaluate.py         # reproduces results/evaluation.md and the figures
 The sample photos are from OpenCV's BSD-licensed `samples/data` folder (baboon, building, fruits,
 home, orange, smarties), plus `boat3.jpg` from OpenCV's stitching test images.
 
-## What I learned
-Lab 9 treated demosaicing as the whole job. Building the rest of the pipeline showed that every
+## Lessons learned
+A minimal ISP treats demosaicing as the whole job. Building the rest of the pipeline showed that every
 later stage multiplies its errors: white balance roughly doubles the red and blue channels, and the
 colour matrix and gamma amplify noise further. Measuring each stage against ground truth also
 overturned my expectation: the "better" Malvar-He-Cutler filter wins only on a clean sensor. With
 real noise, the simplest filter came out ahead.
 
 ## Built with
-Python · OpenCV · NumPy · scikit-image · Gradio — CSE381 Computer Vision, MSA University
+Python · OpenCV · NumPy · scikit-image · Gradio

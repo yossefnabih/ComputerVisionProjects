@@ -92,7 +92,7 @@ def demosaic_nearest(m):
 
 
 def demosaic_bilinear(m):
-    """Lab 9: normalised convolution. Each channel = average of its known neighbours."""
+    """Normalised convolution. Each channel = average of its known neighbours."""
     r, g1, g2, b = _masks(m.shape)
     k = np.array([[1, 2, 1], [2, 4, 2], [1, 2, 1]], np.float32) / 4
     out = np.zeros(m.shape + (3,), np.float32)
@@ -132,7 +132,7 @@ def demosaic_opencv(m, variant="EA"):
     return cv2.cvtColor(u16, cv2.COLOR_BayerBG2RGB_EA).astype(np.float32) / 65535
 
 
-DEMOSAIC = {"nearest": demosaic_nearest, "bilinear (Lab 9)": demosaic_bilinear,
+DEMOSAIC = {"nearest": demosaic_nearest, "bilinear": demosaic_bilinear,
             "Malvar-He-Cutler": demosaic_mhc, "OpenCV edge-aware": demosaic_opencv,
             "OpenCV VNG (8-bit)": lambda m: demosaic_opencv(m, "VNG")}
 

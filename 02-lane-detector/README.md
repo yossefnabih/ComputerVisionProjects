@@ -41,7 +41,7 @@ Across frames (`LaneTracker`):
 6. **Sanity checks + smoothing:** a new line that jumps more than 8 % of the image width is rejected.
    The lane width must stay plausible. Lines are exponentially smoothed (α = 0.25), and the last good
    line is held for up to 8 frames when the paint disappears.
-7. **Lane-departure warning (stretch goal):** offset = (image centre − lane centre) × 3.7 m ÷ lane width
+7. **Lane-departure warning:** offset = (image centre − lane centre) × 3.7 m ÷ lane width
    in px, using the standard 3.7 m lane. Above 0.5 m, the lane turns red and shows **LANE DEPARTURE!**
 
 ## How the accuracy was measured
@@ -78,11 +78,11 @@ marking and cuts the bend further ahead. A 2nd-order fit or a bird's-eye warp wo
 3.7 m lane width is an assumption; Cairo's Ring Road lanes are narrower in places, which scales the
 offset proportionally.
 
-## What I learned
+## Lessons learned
 The per-frame detector was the easy part. Most of the robustness came from *time*: rejecting jumps,
 smoothing and holding the last good line cut the jitter on the hard clip from 8 to 2 px. Simulating a
 drift with a known shift gave me ground truth for free, which turned "the warning looks right" into
 a measured F1 score.
 
 ## Built with
-Python · OpenCV · NumPy — CSE381 Computer Vision, MSA University
+Python · OpenCV · NumPy

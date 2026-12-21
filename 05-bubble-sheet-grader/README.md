@@ -43,7 +43,7 @@ Full table: [results/evaluation.md](results/evaluation.md).
    - each question becomes one letter, `BLANK`, `MULTI` (2+ filled) or `REVIEW` (a mark in between,
      such as half-filled bubbles and ticks)
    - an erased answer is light grey, so it reads as empty and the new answer counts
-7. **Item analysis (stretch goal):** *facility* (the share of students who got it right) and
+7. **Item analysis:** *facility* (the share of students who got it right) and
    *discrimination* (top 27 % minus bottom 27 % of students). It flags very hard questions (possible
    wrong key), very easy ones, and questions that don't separate strong from weak students.
 
@@ -86,7 +86,7 @@ python evaluate.py                      # generates the 4 test classes and repro
 Two thresholds (filled ≥ 0.75, marker squareness) were set on class 381; classes 7, 2026 and 99 test
 generalisation. Real printed sheets would be the next validation step.
 
-## What I learned
+## Lessons learned
 Finding the bubbles was easy; deciding what a mark *means* was the real work. A single fill
 threshold can't separate a light pencil fill from a heavy half-tick, so the grader adapts the ink
 level to each student's pen and refuses to guess in the grey zone. Flagging 116 ambiguous marks for a
@@ -94,4 +94,4 @@ human is better than silently mis-grading them. The ablations also showed why th
 step exists: without it, a 12-pixel marker error dropped accuracy from 100 % to 85 %.
 
 ## Built with
-Python · OpenCV · NumPy · Pillow — CSE381 Computer Vision, MSA University
+Python · OpenCV · NumPy · Pillow

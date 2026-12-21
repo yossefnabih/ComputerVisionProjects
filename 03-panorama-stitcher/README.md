@@ -2,8 +2,8 @@
 
 Stitches **N overlapping photos, given in any order**, into one seamless panorama. It uses SIFT
 features, a ratio test, RANSAC, automatic image ordering, cylindrical projection for wide views,
-and **multi-band blending** implemented from scratch with Laplacian pyramids. This extends my
-CSE381 Lab 7 stitcher, which joined exactly 2 photos with feather blending.
+and **multi-band blending** implemented from scratch with Laplacian pyramids. It started as a
+two-photo stitcher with feather blending and grew into a general N-photo tool.
 
 ![demo](results/demo.gif)
 
@@ -17,7 +17,7 @@ feather blending keeps 81–90 %.
 | Blending (same alignment) | Seam visibility (1.00 = invisible) | Sharpness kept in overlaps |
 |---|---|---|
 | None (hard seams) | 2.11 / 1.37 | 100 % |
-| Feather (Lab 7) | 1.15 / 1.26 | 90 % / 81 % |
+| Feather | 1.15 / 1.26 | 90 % / 81 % |
 | **Multi-band (this project)** | **1.13 / 1.20** | **99 % / 100 %** |
 
 Values are boat / map. Full tables: [results/evaluation.md](results/evaluation.md).
@@ -32,7 +32,7 @@ detail from one photo only and still hides the seam.
 1. **Features + matching:** SIFT (up to 4,000 per photo), FLANN 2-NN matching, Lowe's ratio test (0.75).
 2. **Geometry:** RANSAC homography (3 px) for every pair; pairs with fewer than 20 inliers are treated
    as not overlapping.
-3. **Automatic ordering (stretch goal):** the pairs form a graph weighted by inlier count. The photo
+3. **Automatic ordering:** the pairs form a graph weighted by inlier count. The photo
    with the most inliers becomes the reference, and a maximum spanning tree chains every photo's
    transform to it. Input order doesn't matter, and 2-D grids (like the map) work too.
 4. **Projection:** planar first. If the flat canvas blows up (a wide sweep, like the 180° river view),
@@ -68,11 +68,11 @@ The example sets are the stitching test images from OpenCV's test data
 ([opencv_extra](https://github.com/opencv/opencv_extra), `testdata/stitching`). They're resized to
 1200 px on the long side.
 
-## What I learned
-Alignment was only half the problem. Lab 7's feather blending looked fine on two well-aligned photos,
+## Lessons learned
+Alignment was only half the problem. Feather blending looked fine on two well-aligned photos,
 but on a folded map it averaged two slightly different copies into a blurry ghost. Splitting the
-image into frequency bands (the same Laplacian pyramids as Lab 3) fixed it: seams disappear in the
+image into frequency bands (Laplacian pyramids) fixed it: seams disappear in the
 low frequencies, and the detail stays sharp because each fine-scale pixel comes from a single photo.
 
 ## Built with
-Python · OpenCV · NumPy — CSE381 Computer Vision, MSA University
+Python · OpenCV · NumPy

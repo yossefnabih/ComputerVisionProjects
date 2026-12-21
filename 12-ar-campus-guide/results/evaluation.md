@@ -1,6 +1,6 @@
 # AR campus guide evaluation
 
-Rendered hand-held videos (my phone's Lab 8 calibration, 720x960, 30 fps, +/-35 deg sweeps, 380-720 mm,
+Rendered hand-held videos (phone calibration, 720x960, 30 fps, +/-35 deg sweeps, 380-720 mm,
 hand tremor, motion blur, a hand covering part of the sign for 25 % of the frames). Errors against the
 renderer's exact camera pose. Overlay error = mean distance between where the 3-D panel/arrow corners are
 drawn and where they should be.

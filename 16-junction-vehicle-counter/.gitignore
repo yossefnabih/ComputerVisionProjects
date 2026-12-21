@@ -1,0 +1,4 @@
+data/
+__pycache__/
+*.mp4
+results/counts.csv

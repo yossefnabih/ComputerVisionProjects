@@ -2,7 +2,8 @@
 
 A collection of practical computer-vision tools, from classical geometry and image processing to deep
 learning. Each one solves a concrete problem end to end: document scanning, driver assistance, exam
-grading, parking monitoring, measurement, camera processing and augmented reality.
+grading, parking monitoring, measurement, camera processing, augmented reality, plant disease
+screening, Arabic handwriting and traffic counting.
 
 Every project is self-contained and ships with:
 - **a command-line tool** you can run on your own photos or video
@@ -21,12 +22,12 @@ Every project is self-contained and ships with:
 | 08 | [Fruit & Produce Sizer](08-fruit-sizer) | Metrology / agri-tech | Camera calibration, ArUco + solvePnP, GrabCut, 3-D spheroid fit to silhouette rays | 0.30 mm mean error (flat method: 12.5 mm) |
 | 11 | [Build-Your-Own ISP Web Demo](11-isp-web-demo) | Camera pipeline | Unprocessing, Malvar-He-Cutler demosaic, auto white balance, CCM, Gradio app | every stage scored vs ground truth |
 | 12 | [AR Campus Guide](12-ar-campus-guide) | Augmented reality | ArUco board, solvePnP, pose disambiguation, One-Euro filter, 3-D overlay | overlay within 0.7–0.9 px (median), 0 pose flips |
-| 13 | Leaf-Disease Classifier | Agri-tech / deep learning | Colour/texture + kNN baseline vs CNN | _in progress_ |
-| 14 | Arabic Character Classifier | OCR / deep learning | Binarization, connected components, CNN | _in progress_ |
-| 16 | Junction Vehicle Counter | Traffic analytics | MOG2, line-crossing counter, CNN classifier | _in progress_ |
+| 13 | [Tomato Leaf Disease Classifier](13-leaf-disease-classifier) | Agri-tech / deep learning | Colour/texture + SVM baseline, CNN, background-swap augmentation, Grad-CAM | field-background accuracy 27 % → 79 % |
+| 14 | [Arabic Handwritten Character Reader](14-arabic-character-classifier) | OCR / deep learning | Size normalisation, HOG + SVM baseline, CNN, connected-component word reader | 96.5 % on unseen writers (published: 94.9 %) |
+| 16 | [Junction Vehicle Counter & Classifier](16-junction-vehicle-counter) | Traffic analytics | MOG2 + shadow removal, Hungarian tracking, ground-plane homography, CNN on crops | totals within 1–2 % · 86–90 % types correct · speed ±4–5 km/h |
 
 ## Built with
-Python · OpenCV · NumPy · SciPy · scikit-image · Gradio · TensorFlow/Keras
+Python · OpenCV · NumPy · SciPy · scikit-image · scikit-learn · Gradio · TensorFlow/Keras
 
 ## Author
 **Youssef Ahmed Nabih**, Computer Systems Engineer · [GitHub](https://github.com/yossefnabih)

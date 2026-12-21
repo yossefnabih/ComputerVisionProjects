@@ -1,0 +1,10 @@
+{
+ "classes": [
+  "car",
+  "motorcycle",
+  "bus",
+  "truck"
+ ],
+ "val_acc_unseen_vehicles": 0.9635873229939312,
+ "crops": 8688
+}
